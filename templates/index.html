@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur de première ligne Excel</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #172033; background: #f3f5f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 18px; }
+    main { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 8px 30px #17203312; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    p { line-height: 1.55; color: #536078; }
+    form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0; }
+    input[type=file] { max-width: 100%; padding: 10px; border: 1px solid #d5dbea; border-radius: 8px; }
+    button { border: 0; background: #2457d6; color: white; padding: 11px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1946b5; }
+    .error { background: #fff0f0; color: #9c2525; padding: 12px 14px; border-radius: 8px; }
+    .meta { margin: 18px 0 8px; font-size: .95rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid #e0e5ef; border-radius: 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    th { text-align: left; background: #edf2ff; padding: 14px; border-right: 1px solid #dce4f7; white-space: nowrap; }
+    th:last-child { border-right: 0; }
+    .empty { color: #7a8498; font-style: italic; }
+    .hint { font-size: .88rem; color: #778198; margin-top: 22px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Lecteur de première ligne Excel</h1>
+  <p>Choisissez un fichier Excel : l'application affichera les cellules de la première ligne de la première feuille du classeur.</p>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="excel_file" accept=".xlsx,.xlsm" required>
+    <button type="submit">Afficher la première ligne</button>
+  </form>
+
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+
+  {% if headers is not none %}
+    <div class="meta">
+      <strong>Fichier :</strong> {{ filename }}
+      &nbsp;·&nbsp; <strong>Feuille :</strong> {{ sheet_name }}
+      &nbsp;·&nbsp; <strong>Cellules :</strong> {{ headers|length }}
+    </div>
+    <div class="table-wrap">
+      <table aria-label="Première ligne du fichier Excel">
+        <thead><tr>
+          {% for value in headers %}
+            <th>{{ value if value else "(cellule vide)" }}</th>
+          {% endfor %}
+        </tr></thead>
+      </table>
+    </div>
+  {% endif %}
+
+  <p class="hint">Formats acceptés : .xlsx et .xlsm · Taille maximale : 20 Mo · Le fichier est traité en mémoire et n'est pas enregistré par l'application.</p>
+</main>
+</body>
+</html>
